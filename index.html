@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC Digital — Compliance software for regulated UK businesses</title>
+  <meta name="description" content="PC Digital builds focused compliance and operations software for regulated UK SMEs. Each product targets a specific regulatory pain point with no affordable tool built for it yet." />
+  <meta name="theme-color" content="#1E3A5F" />
+  <link rel="canonical" href="https://pc.digital/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52'%3E%3Cpath d='M26 2 L48 11 L48 32 Q48 46 26 52 Q4 46 4 32 L4 11 Z' fill='%231E3A5F'/%3E%3Ctext x='26' y='33' font-family='Inter,system-ui,sans-serif' font-weight='900' font-size='18' fill='%23FFFFFF' text-anchor='middle'%3EPC%3C/text%3E%3Cpath d='M22 44 Q26 49 30 44' fill='none' stroke='%230EA5A0' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pc.digital" />
+  <meta property="og:title" content="PC Digital — Compliance software for regulated UK businesses" />
+  <meta property="og:description" content="Small, focused tools for UK businesses getting caught out by regulatory changes." />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:    #1E3A5F;
+      --teal:    #0EA5A0;
+      --teal-lt: #E6F7F7;
+      --light:   #F8FAFC;
+      --border:  #E5E7EB;
+      --grey:    #6B7280;
+      --dark:    #111827;
+      --white:   #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--dark);
+      background: var(--white);
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo svg { flex-shrink: 0; }
+
+    .nav-logo-text {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: -0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--grey);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    /* HERO */
+    .hero {
+      padding: 96px 24px 80px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      color: var(--blue);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: var(--teal);
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--grey);
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+
+    .hero-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .hero-contact:hover {
+      background: #162d4a;
+      transform: translateY(-1px);
+    }
+
+    /* PRODUCTS */
+    .products {
+      background: var(--light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 24px;
+    }
+
+    .section-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+
+    .section-heading {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: -0.5px;
+      margin-bottom: 48px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+    }
+
+    .product-card:hover {
+      border-color: var(--teal);
+      box-shadow: 0 4px 16px rgba(14, 165, 160, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .product-card.coming-soon {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .product-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .product-status.live { color: #059669; }
+    .product-status.build { color: var(--teal); }
+    .product-status.soon { color: var(--grey); }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .status-dot.pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .product-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .product-card p {
+      font-size: 14px;
+      color: var(--grey);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .product-sector {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--grey);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .product-sector-tag {
+      background: var(--teal-lt);
+      color: var(--teal);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 80px 24px;
+    }
+
+    .about-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    @media (max-width: 640px) {
+      .about-inner { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    .about-left .section-label { margin-bottom: 12px; }
+
+    .about-left h2 {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+    }
+
+    .about-left p {
+      font-size: 15px;
+      color: var(--grey);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .about-right {
+      padding-top: 4px;
+    }
+
+    .founder-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .founder-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .founder-info strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 2px;
+    }
+
+    .founder-info span {
+      font-size: 13px;
+      color: var(--grey);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--blue);
+      text-decoration: none;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--teal);
+      background: var(--teal-lt);
+    }
+
+    .contact-link-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--blue);
+      color: rgba(255,255,255,0.7);
+      padding: 32px 24px;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-copy {
+      width: 100%;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero { padding: 60px 20px 56px; }
+      .products, .about { padding: 56px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="/" class="nav-logo" aria-label="PC Digital home">
+      <svg width="32" height="32" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M26 2 L48 11 L48 32 Q48 46 26 52 Q4 46 4 32 L4 11 Z" fill="#1E3A5F"/>
+        <text x="26" y="33" font-family="Inter,system-ui,sans-serif" font-weight="900" font-size="18" fill="#FFFFFF" text-anchor="middle">PC</text>
+        <path d="M22 44 Q26 49 30 44" fill="none" stroke="#0EA5A0" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-logo-text">PC Digital</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="mailto:paul@pcdigital.ie">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-eyebrow">PC Digital</span>
+    <h1>Compliance software for <span>regulated UK businesses.</span></h1>
+    <p class="hero-sub">
+      We build small, focused tools for businesses that are drowning in regulatory paperwork
+      and not big enough for enterprise software.
+    </p>
+    <a href="mailto:paul@pcdigital.ie" class="hero-contact">
+      Get in touch
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="section-inner">
+      <p class="section-label">What we build</p>
+      <h2 class="section-heading">Each product solves one specific compliance problem.</h2>
+
+      <div class="products-grid">
+
+        <!-- ASTchecker -->
+        <a href="https://astchecker.vercel.app" class="product-card" target="_blank" rel="noopener">
+          <div class="product-status build">
+            <span class="status-dot pulse"></span>
+            In build
+          </div>
+          <h3>ASTchecker</h3>
+          <p>Upload your existing tenancy agreement. Get a plain-English compliance report against the Renters Rights Act 2025, plus corrected clauses ready to use.</p>
+          <div class="product-sector">
+            <span class="product-sector-tag">Property</span>
+            <span>UK private landlords</span>
+          </div>
+        </a>
+
+        <!-- HCPCShield -->
+        <a href="#" class="product-card" target="_blank" rel="noopener">
+          <div class="product-status build">
+            <span class="status-dot pulse"></span>
+            In build
+          </div>
+          <h3>HCPCShield</h3>
+          <p>Daily HCPC registration checks for private clinics and healthcare staffing agencies. Know before you deploy — not after the investigation starts.</p>
+          <div class="product-sector">
+            <span class="product-sector-tag">Healthcare</span>
+            <span>Private clinics and agencies</span>
+          </div>
+        </a>
+
+        <!-- More coming -->
+        <div class="product-card coming-soon">
+          <div class="product-status soon">
+            <span class="status-dot"></span>
+            Coming soon
+          </div>
+          <h3>More products</h3>
+          <p>Several more tools in the pipeline covering UK care homes, legal practice compliance, and landlord selective licensing alerts.</p>
+          <div class="product-sector">
+            <span class="product-sector-tag">Multiple sectors</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+
+      <div class="about-left">
+        <p class="section-label">About PC Digital</p>
+        <h2>Built for businesses the enterprise tools ignore.</h2>
+        <p>
+          Every product we build targets the same problem: a regulatory requirement
+          that creates real legal risk for small businesses, with no affordable
+          software built specifically for them.
+        </p>
+        <p>
+          We are not a platform. We do not do everything. Each product does one
+          thing well, for one type of business, at a price that makes sense without
+          a board sign-off.
+        </p>
+        <p>
+          PC Digital is an Irish software company founded by Paul Church.
+        </p>
+      </div>
+
+      <div class="about-right">
+        <div class="founder-block">
+          <div class="founder-avatar">PC</div>
+          <div class="founder-info">
+            <strong>Paul Church</strong>
+            <span>Founder, PC Digital</span>
+          </div>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:paul@pcdigital.ie" class="contact-link">
+            <span class="contact-link-icon">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="1.5" stroke="#1E3A5F" stroke-width="1.5"/><path d="M1 5l7 5 7-5" stroke="#1E3A5F" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            paul@pcdigital.ie
+          </a>
+          <a href="https://linkedin.com/in/paulchurch" class="contact-link" target="_blank" rel="noopener">
+            <span class="contact-link-icon">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="14" height="14" rx="2" stroke="#1E3A5F" stroke-width="1.5"/><path d="M4 7v5M4 4.5v.5" stroke="#1E3A5F" stroke-width="1.5" stroke-linecap="round"/><path d="M7 12V9c0-1.1.9-2 2-2s2 .9 2 2v3" stroke="#1E3A5F" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <svg width="24" height="24" viewBox="0 0 52 52" fill="none"><path d="M26 2 L48 11 L48 32 Q48 46 26 52 Q4 46 4 32 L4 11 Z" fill="rgba(255,255,255,0.9)"/><text x="26" y="33" font-family="Inter,system-ui,sans-serif" font-weight="900" font-size="18" fill="#1E3A5F" text-anchor="middle">PC</text></svg>
+        PC Digital
+      </div>
+      <ul class="footer-links">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="mailto:paul@pcdigital.ie">paul@pcdigital.ie</a></li>
+        <!-- Replace href below once trades web design sub-brand is named and live -->
+        <li><a href="#">Web design for Irish tradespeople</a></li>
+      </ul>
+      <p class="footer-copy">PC Digital. Registered in Ireland. Founded by Paul Church.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
